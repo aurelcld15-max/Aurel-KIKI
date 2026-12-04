@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio de Marc-Aurel KIKI — développeur Full-Stack et Machine Learning au Bénin. Applications web, PHP/SQL et solutions basées sur les données." />
+  <meta name="theme-color" content="#141210" />
+  <title>Marc-Aurel KIKI — Développeur Full-Stack & Machine Learning</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/tech-text.css" />
+
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.loader,.cursor,.cursor-dot{display:none!important}</style></noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Marc-Aurel KIKI",
+    "jobTitle": "Développeur Full-Stack & Machine Learning",
+    "address": { "@type": "PostalAddress", "addressLocality": "Abomey-Calavi", "addressCountry": "BJ" },
+    "url": "https://github.com/",
+    "knowsAbout": ["Développement Full-Stack", "Machine Learning", "PHP", "MySQL", "JavaScript", "Merise"]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ====== LOADER ====== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-grid">
+      <span class="loader-meta">PORTFOLIO — ÉDITION 2026</span>
+      <span class="loader-meta loader-meta--right">COTONOU · BÉNIN</span>
+      <h2 class="loader-name">
+        <span>Marc-Aurel</span>
+        <span class="loader-name--accent">KIKI</span>
+      </h2>
+      <p class="loader-status" id="loader-status">Initialisation de l'atelier</p>
+      <div class="loader-bottom">
+        <div class="loader-bar"><span class="loader-fill" id="loader-fill"></span></div>
+        <span class="loader-count"><span id="loader-count">0</span><sup>%</sup></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== CURSOR ====== -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ====== GRAIN ====== -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ====== SCROLL PROGRESS ====== -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ====== HEADER ====== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Retour en haut">
+        <span class="brand-mark">AK</span>
+        <span class="brand-name"><span class="masked-gradient">Aurel&nbsp;Kiki</span><span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#profil">Profil</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact" class="nav-cta">Contact <i class="fa-solid fa-arrow-right"></i></a>
+      </nav>
+
+      <div class="header-status">
+        <span class="dot-live"></span>
+        <span>Disponible</span>
+      </div>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-overlay">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ====== FULLSCREEN MENU ====== -->
+  <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <button class="menu-close" id="menu-close" aria-label="Fermer le menu">
+      <span></span><span></span>
+    </button>
+    <nav class="menu-nav" aria-label="Menu">
+      <a href="#top" data-menu-link><span class="menu-num">00</span>Accueil</a>
+      <a href="#profil" data-menu-link><span class="menu-num">01</span>Profil</a>
+      <a href="#expertise" data-menu-link><span class="menu-num">02</span>Expertise</a>
+      <a href="#projets" data-menu-link><span class="menu-num">03</span>Projets</a>
+      <a href="#parcours" data-menu-link><span class="menu-num">04</span>Parcours</a>
+      <a href="#contact" data-menu-link><span class="menu-num">05</span>Contact</a>
+    </nav>
+    <div class="menu-footer">
+      <span>art3mix15 — Discord</span>
+      <span>Abomey-Calavi / Cotonou, Bénin</span>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ====== HERO ====== -->
+    <section class="hero" id="top">
+      <div class="hero-rail" aria-hidden="true">
+        <span>Développeur Full-Stack</span>
+        <span class="hero-rail-dot"></span>
+        <span>Machine Learning</span>
+      </div>
+      <div class="hero-inner container">
+        <div class="hero-top">
+          <span class="kicker"><span class="kicker-dash"></span>Portfolio — Édition 2026</span>
+          <span class="kicker kicker--right">Développeur Full-Stack & Machine Learning</span>
+        </div>
+
+        <div class="hero-main">
+          <div class="hero-headline">
+            <h1 class="hero-title">
+              <span class="line line--name">
+                <span class="line-inner">
+                  <span class="hero-name hero-name--first masked-gradient">MARC-AUREL</span>
+                </span>
+              </span>
+              <span class="line line--last">
+                <span class="line-inner">
+                  <span class="hero-name hero-name--last"
+                    data-tech-text
+                    data-text="KIKI."
+                    data-font="Fraunces, Georgia, 'Times New Roman', serif"
+                    data-weight="380"
+                    data-size="220"
+                    data-spacing="-0.05"
+                    data-align="left"
+                    data-accent="#ff4a1f"
+                    data-stroke-width="1.2"
+                    data-dash-length="3"
+                    data-dash-gap="2"
+                    data-reach="150"
+                    data-specks="10"
+                    data-reveal="letter"
+                    data-selection="true"
+                    data-labels="true"
+                    data-draggable="true"
+                    data-click-kick="true"
+                    data-sweep="true"
+                    data-guides="false">KIKI.</span>
+                </span>
+              </span>
+            </h1>
+
+            <p class="hero-role">
+              <span class="role-label">Je suis</span>
+              <span class="role-rotate" id="role-rotate" data-roles="Développeur Full-Stack|Développeur Machine Learning|Étudiant en SIL">Développeur Full-Stack</span>
+            </p>
+
+            <p class="hero-intro">
+              Je développe des applications Full-Stack et des solutions de Machine Learning,
+              du modèle de données jusqu'à leur mise en production.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projets" class="btn btn--primary magnetic" data-cursor-label="Voir">
+                <span>Explorer les projets</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="#contact" class="btn btn--ghost magnetic">
+                <span>Démarrer un projet</span>
+              </a>
+            </div>
+
+            <div class="hero-socials">
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-cursor-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-cursor-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" aria-label="Discord : art3mix15" data-cursor-label="Discord"><i class="fa-brands fa-discord"></i></a>
+              <a href="https://codm.gamer.free" target="_blank" rel="noopener noreferrer" aria-label="CODM Gamer" data-cursor-label="Gaming"><i class="fa-solid fa-gamepad"></i></a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="portrait" data-parallax="0.05">
+              <span class="portrait-tick portrait-tick--tl"></span>
+              <span class="portrait-tick portrait-tick--tr"></span>
+              <span class="portrait-tick portrait-tick--bl"></span>
+              <span class="portrait-tick portrait-tick--br"></span>
+              <div class="portrait-media">
+                <img src="assets/images/Aurel-KIKI.jpg" alt="Portrait de Marc-Aurel KIKI" /> (ratio 4:5) -->
+                <div class="portrait-placeholder">
+                  <span class="portrait-initials">AK</span>
+                  <span class="portrait-caption">Portrait · 1200 × 1500</span>
+                </div>
+              </div>
+              <span class="portrait-index">FIG. 01</span>
+            </div>
+
+            <div class="stamp" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <defs>
+                  <path id="stamp-path" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
+                </defs>
+                <text>
+                  <textPath href="#stamp-path" startOffset="0">DISPONIBLE POUR COLLABORATION · BÉNIN · 2026 · </textPath>
+                </text>
+                <tspan class="stamp-core" x="100" y="100" text-anchor="middle" dominant-baseline="central">AK</tspan>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <a href="#profil" class="scroll-cue" aria-label="Défiler vers le bas">
+            <span class="scroll-cue-line"></span>
+            <span>Défiler</span>
+          </a>
+          <div class="hero-facts">
+            <div class="fact"><span class="fact-num" data-count="3">0</span><span class="fact-suffix">+</span><span class="fact-label">projets livrés</span></div>
+            <div class="fact"><span class="fact-num" data-count="100">0</span><span class="fact-suffix">%</span><span class="fact-label">sur-mesure</span></div>
+            <div class="fact"><span class="fact-num">24/7</span><span class="fact-label">veille tech</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== TICKER ====== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Développement Full-Stack</span><span class="ticker-star">✳</span>
+        <span>Machine Learning</span><span class="ticker-star">✳</span>
+        <span>Systèmes & Logiciels</span><span class="ticker-star">✳</span>
+        <span>Intelligence artificielle</span><span class="ticker-star">✳</span>
+        <span>Développement Full-Stack</span><span class="ticker-star">✳</span>
+        <span>Machine Learning</span><span class="ticker-star">✳</span>
+        <span>Systèmes & Logiciels</span><span class="ticker-star">✳</span>
+        <span>Intelligence artificielle</span><span class="ticker-star">✳</span>
+      </div>
+    </div>
+
+    <!-- ====== PROFIL / ABOUT ====== -->
+    <section class="section about" id="profil">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-index">01</span>
+          <span class="sec-label">Profil</span>
+          <span class="sec-rule"></span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-lead reveal">
+            <h2 class="display">
+              La rigueur du code,<br />
+              l'intelligence des <em>données.</em>
+            </h2>
+          </div>
+
+          <div class="about-body reveal" data-reveal-delay="120">
+            <p class="lead">
+              Basé entre <strong>Abomey-Calavi et Cotonou</strong>, je poursuis une formation en
+              <strong>Systèmes Informatiques et Logiciels (SIL)</strong> et je construis des produits
+              numériques de bout en bout.
+            </p>
+            <p>
+              Je développe des applications web Full-Stack avec une architecture back-end propre et sécurisée
+              (PHP, MySQL/MariaDB, modélisation Merise) et j'explore le Machine Learning pour créer
+              des solutions fondées sur les données.
+            </p>
+          </div>
+        </div>
+
+        <div class="services reveal" data-reveal-delay="140">
+          <article class="service">
+            <span class="service-num">01</span>
+            <div class="service-main">
+              <h3>Développement Full-Stack</h3>
+              <p>Architecture back-end propre, authentification, API et espaces d'administration sur-mesure.</p>
+            </div>
+            <span class="service-tags">PHP · MySQL · JS</span>
+            <i class="fa-solid fa-arrow-down-right service-arrow"></i>
+          </article>
+          <article class="service">
+            <span class="service-num">02</span>
+            <div class="service-main">
+              <h3>Machine Learning & IA</h3>
+              <p>Développement de solutions intelligentes et exploitation des données pour répondre à des besoins concrets.</p>
+            </div>
+            <span class="service-tags">Machine Learning · IA</span>
+            <i class="fa-solid fa-arrow-down-right service-arrow"></i>
+          </article>
+          <article class="service">
+            <span class="service-num">03</span>
+            <div class="service-main">
+              <h3>Modélisation & Données</h3>
+              <p>MCD/MLD Merise, requêtes SQL optimisées et sécurisation (PDO, requêtes préparées, hachage).</p>
+            </div>
+            <span class="service-tags">Merise · SQL · Sécurité</span>
+            <i class="fa-solid fa-arrow-down-right service-arrow"></i>
+          </article>
+          <article class="service">
+            <span class="service-num">04</span>
+            <div class="service-main">
+              <h3>Intégration & APIs</h3>
+              <p>Connexion de services et intégration d'APIs pour enrichir les applications web.</p>
+            </div>
+            <span class="service-tags">APIs · Services web</span>
+            <i class="fa-solid fa-arrow-down-right service-arrow"></i>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== EXPERTISE / SKILLS ====== -->
+    <section class="section expertise theme-dark" id="expertise">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-index">02</span>
+          <span class="sec-label">Expertise</span>
+          <span class="sec-rule"></span>
+        </div>
+
+        <div class="expertise-grid">
+          <div class="expertise-aside reveal">
+            <h2 class="display">La bonne <br /><em>technologie,</em><br /> au bon endroit.</h2>
+            <p class="expertise-note">
+              Je préfère la solidité d'une stack maîtrisée aux tendances jetables. Chaque outil est
+              choisi pour le problème qu'il résout.
+            </p>
+
+            <div class="expertise-marquee" aria-hidden="true">
+              <div class="expertise-marquee-track" id="chip-track">
+                <span>C++</span><span>Unity / C#</span><span>Git</span><span>VS Code</span>
+                <span>XAMPP</span><span>Vercel</span><span>Machine Learning</span><span>IA</span>
+                <span>C++</span><span>Unity / C#</span><span>Git</span><span>VS Code</span>
+                <span>XAMPP</span><span>Vercel</span><span>Machine Learning</span><span>IA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-table reveal" data-reveal-delay="120">
+            <div class="skill-group">
+              <div class="skill-group-head">
+                <span class="skill-group-num">A</span>
+                <h3>Front-End</h3>
+                <span class="skill-group-meta">Interfaces & interactions</span>
+              </div>
+              <div class="skill-row" data-progress="95">
+                <span class="skill-name">HTML5 / CSS3 — Architecture</span>
+                <span class="skill-pct">95</span>
+                <span class="skill-track"><span class="skill-fill"></span></span>
+              </div>
+              <div class="skill-row" data-progress="50">
+                <span class="skill-name">Tailwind CSS & Bootstrap</span>
+                <span class="skill-pct">50</span>
+                <span class="skill-track"><span class="skill-fill"></span></span>
+              </div>
+              <div class="skill-row" data-progress="40">
+                <span class="skill-name">JavaScript ES6+ / DOM / Canvas</span>
+                <span class="skill-pct">40</span>
+                <span class="skill-track"><span class="skill-fill"></span></span>
+              </div>
+              <div class="skill-row" data-progress="40">
+                <span class="skill-name">Three.js — Expériences 3D</span>
+                <span class="skill-pct">40</span>
+                <span class="skill-track"><span class="skill-fill"></span></span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-head">
+                <span class="skill-group-num">B</span>
+                <h3>Back-End & Données</h3>
+                <span class="skill-group-meta">Logique & structure</span>
+              </div>
+              <div class="skill-row" data-progress="90">
+                <span class="skill-name">PHP 8 — MVC & authentification</span>
+                <span class="skill-pct">90</span>
+                <span class="skill-track"><span class="skill-fill"></span></span>
+              </div>
+              <div class="skill-row" data-progress="92">
+                <span class="skill-name">MySQL / MariaDB / SQL</span>
+                <span class="skill-pct">92</span>
+                <span class="skill-track"><span class="skill-fill"></span></span>
+              </div>
+              <div class="skill-row" data-progress="70">
+                <span class="skill-name">Modélisation Merise & UML</span>
+                <span class="skill-pct">70</span>
+                <span class="skill-track"><span class="skill-fill"></span></span>
+              </div>
+              <div class="skill-row" data-progress="62">
+                <span class="skill-name">APIs e-mail (Resend, Brevo, OAuth)</span>
+                <span class="skill-pct">62</span>
+                <span class="skill-track"><span class="skill-fill"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PROJETS ====== -->
+    <section class="section projects" id="projets">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-index">03</span>
+          <span class="sec-label">Projets sélectionnés</span>
+          <span class="sec-rule"></span>
+          <span class="sec-count">(03)</span>
+        </div>
+
+        <div class="projects-intro reveal">
+          <h2 class="display">Des produits réels,<br />en <em>production.</em></h2>
+          <p>Trois terrains d'expérimentation devenus des sites vivants — du tourisme au e-commerce et à l'e-sport.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <p class="work-hint reveal">
+          <span>Glisser pour explorer</span>
+          <i class="fa-solid fa-arrow-right-long"></i>
+        </p>
+      </div>
+
+      <div class="work-gallery" id="work-gallery">
+        <div class="work-viewport" id="work-viewport">
+          <!-- PROJET 01 -->
+          <article class="work-card reveal">
+            <div class="work-media" style="--media-tone:#3c4a32">
+              <img src="assets/images/project-favour.jpg" alt="Aperçu du projet FAVOUR TERRA Lab" loading="lazy" />
+              <span class="work-index">01</span>
+              <span class="work-year">2026</span>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span>Tourisme & Culture</span><span>·</span><span>PHP</span><span>·</span><span>Web</span>
+              </div>
+              <h3>FAVOUR TERRA Lab</h3>
+              <p>Un laboratoire numérique dédié au tourisme, à la culture et aux territoires du Bénin : enquêtes, récits et patrimoines locaux.</p>
+              <div class="work-tags">
+                <span>Territoires</span><span>Éditorial</span><span>PHP</span>
+              </div>
+              <div class="work-links">
+                <a href="https://favourterralab.site.je" target="_blank" rel="noopener noreferrer" class="btn btn--line" data-cursor-label="Visiter">
+                  Visiter le site <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+                <button class="link-underline open-modal-btn" data-project="favourterralab">
+                  Le projet en détail <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJET 02 -->
+          <article class="work-card reveal" data-reveal-delay="100">
+            <div class="work-media" style="--media-tone:#4a2f24">
+              <img src="assets/images/project-drl.jpg" alt="Aperçu du projet DRL Créations" loading="lazy" />
+              <span class="work-index">02</span>
+              <span class="work-year">2026</span>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span>Boutique en ligne</span><span>·</span><span>PHP</span><span>·</span><span>E-commerce</span>
+              </div>
+              <h3>DRL Créations</h3>
+              <p>Site e-commerce avec catalogue en ligne, espace éditorial et gestion des contenus.</p>
+              <div class="work-tags">
+                <span>Catalogue</span><span>Gestion de contenu</span><span>E-commerce</span>
+              </div>
+              <div class="work-links">
+                <a href="https://drl-creations.kesug.com" target="_blank" rel="noopener noreferrer" class="btn btn--line" data-cursor-label="Visiter">
+                  Visiter le site <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+                <button class="link-underline open-modal-btn" data-project="drl">
+                  Le projet en détail <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJET 03 -->
+          <article class="work-card reveal" data-reveal-delay="200">
+            <div class="work-media" style="--media-tone:#2a2620">
+              <img src="assets/images/project-codm.jpg" alt="Aperçu du projet CODM Gamer / Clan SK" loading="lazy" />
+              <span class="work-index">03</span>
+              <span class="work-year">2026</span>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span>E-sport</span><span>·</span><span>Communauté</span><span>·</span><span>Web</span>
+              </div>
+              <h3>CODM Gamer — Clan SK</h3>
+              <p>Site de recrutement pour le clan SK : inscription, profils de joueurs et espaces d'échange pour une communauté active.</p>
+              <div class="work-tags">
+                <span>Appel of Duty: Mobile</span><span>Recrutement</span><span>Communauté</span>
+              </div>
+              <div class="work-links">
+                <a href="https://codm.gamer.free" target="_blank" rel="noopener noreferrer" class="btn btn--line" data-cursor-label="Visiter">
+                  Visiter le site <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+                <button class="link-underline open-modal-btn" data-project="codm">
+                  Le projet en détail <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="container work-controls">
+          <div class="work-progress"><span id="work-progress"></span></div>
+          <div class="work-counter">
+            <span id="work-current">01</span><span class="work-counter-sep">/</span><span>03</span>
+          </div>
+          <div class="work-buttons">
+            <button id="work-prev" aria-label="Projet précédent"><i class="fa-solid fa-arrow-left"></i></button>
+            <button id="work-next" aria-label="Projet suivant"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PARCOURS ====== -->
+    <section class="section parcours" id="parcours">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-index">04</span>
+          <span class="sec-label">Parcours</span>
+          <span class="sec-rule"></span>
+        </div>
+
+        <div class="parcours-grid">
+          <aside class="parcours-aside reveal">
+            <h2 class="display">Formation<br />& <em>terrain.</em></h2>
+            <p>Apprendre en construisant : la théorie nourrit les projets, les projets questionnent la théorie.</p>
+            <div class="parcours-badge">
+              <span class="dot-live"></span>
+              <span>Actuellement en SIL — Bénin</span>
+            </div>
+          </aside>
+
+          <div class="timeline" id="timeline">
+            <span class="timeline-line"><span class="timeline-line-fill" id="timeline-fill"></span></span>
+
+            <article class="timeline-item reveal">
+              <span class="timeline-dot"></span>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <span class="timeline-date">En cours · 2026</span>
+                  <span class="timeline-type">Formation</span>
+                </div>
+                <h3>Systèmes Informatiques et Logiciels (SIL)</h3>
+                <h4>Formation universitaire — Bénin</h4>
+                <p>Génie logiciel, bases de données relationnelles, modélisation Merise, programmation web PHP/SQL et algorithmique avancée en C++.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal" data-reveal-delay="100">
+              <span class="timeline-dot"></span>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <span class="timeline-date">2026</span>
+                  <span class="timeline-type">Freelance</span>
+                </div>
+                <h3>Développeur Full-Stack & Machine Learning</h3>
+                <h4>Projets indépendants</h4>
+                <p>Développement d'applications PHP/MySQL avec espaces d'administration, intégration d'APIs et exploration de solutions de Machine Learning.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal" data-reveal-delay="200">
+              <span class="timeline-dot"></span>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <span class="timeline-date">En parallèle</span>
+                  <span class="timeline-type">E-sport</span>
+                </div>
+                <h3>Esprit d'équipe & leadership</h3>
+                <h4>Compétition Call of Duty: Mobile</h4>
+                <p>Rigueur stratégique, coordination et gestion de communauté développées au sein de la compétition e-sport.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section class="section contact theme-dark" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-index">05</span>
+          <span class="sec-label">Contact</span>
+          <span class="sec-rule"></span>
+        </div>
+
+        <div class="contact-head reveal">
+          <p class="contact-kicker">Un projet, une refonte, une idée ?</p>
+          <h2 class="contact-title">
+            <a href="#contact" class="contact-mail magnetic" data-cursor-label="Écrire">
+              Écrivons<span class="contact-mail-dot">.</span>
+            </a>
+          </h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal" data-reveal-delay="100">
+            <p class="contact-pitch">
+              Site vitrine, application Full-Stack, solution de Machine Learning ou collaboration : décrivez-moi votre
+              besoin, je reviens vers vous rapidement.
+            </p>
+
+            <div class="contact-rows">
+              <div class="contact-row">
+                <span class="contact-row-label">Localisation</span>
+                <span class="contact-row-value">Abomey-Calavi / Cotonou, Bénin</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row-label">Discord</span>
+                <span class="contact-row-value">art3mix15</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row-label">Heure locale</span>
+                <span class="contact-row-value" id="clock">--:--:--</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row-label">Réalisations</span>
+                <a href="#projets" class="contact-row-value contact-row-link">Voir les 3 projets <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <div class="contact-socials">
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contact-form" novalidate data-reveal-delay="180">
+            <div class="field">
+              <label for="name">Nom complet</label>
+              <input type="text" id="name" name="name" placeholder="Votre nom" required autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="email">Adresse e-mail</label>
+              <input type="email" id="email" name="email" placeholder="vous@exemple.com" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="subject">Type de projet</label>
+              <select id="subject" name="subject">
+                <option>Site vitrine / Portfolio</option>
+                <option>Application Web Full-Stack</option>
+                <option>Machine Learning / Intelligence artificielle</option>
+                <option>Autre collaboration</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Votre message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Votre besoin, vos objectifs, vos délais..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full magnetic">
+              <span>Envoyer par WhatsApp</span>
+              <i class="fa-brands fa-whatsapp"></i>
+            </button>
+            <p class="form-feedback" id="form-feedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-marquee" aria-hidden="true">
+        <div class="footer-marquee-track">
+          <span>Marc-Aurel Kiki</span><span class="footer-star">✳</span>
+          <span>Développeur Full-Stack</span><span class="footer-star">✳</span>
+          <span>Marc-Aurel Kiki</span><span class="footer-star">✳</span>
+          <span>Machine Learning</span><span class="footer-star">✳</span>
+          <span>Marc-Aurel Kiki</span><span class="footer-star">✳</span>
+          <span>Développeur Full-Stack</span><span class="footer-star">✳</span>
+          <span>Marc-Aurel Kiki</span><span class="footer-star">✳</span>
+          <span>Machine Learning</span><span class="footer-star">✳</span>
+        </div>
+      </div>
+      <div class="footer-top">
+        <a href="#top" class="footer-name" aria-label="Retour en haut">
+          Aurel<span class="footer-name-accent"> Kiki</span>
+        </a>
+        <a href="#top" class="footer-back magnetic" aria-label="Haut de page">
+          <i class="fa-solid fa-arrow-up"></i><span>Haut de page</span>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Marc-Aurel KIKI — Conçu & développé avec précision.</span>
+        <div class="footer-links">
+          <a href="#projets">Projets</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <span class="footer-loc">Bénin · 9.3°N / 2.4°E</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== MODAL PROJET ====== -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Fermer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="modal-tag" id="modal-tag">PROJET</span>
+      <h3 id="modal-title">Titre</h3>
+      <p id="modal-desc">Description</p>
+      <div class="modal-specs" id="modal-specs"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/tech-text.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
