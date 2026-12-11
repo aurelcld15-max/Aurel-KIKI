@@ -1,24 +1,40 @@
 # Portfolio — Marc-Aurel KIKI
 
-Portfolio personnel en **HTML5**, **CSS3** et **JavaScript vanille** (aucune dépendance de build).
+Portfolio personnel en **HTML5**, **CSS3** et **JavaScript vanille**, sans build ni dépendance.
+Le site est un one-page éditorial et cinétique : profil, expertise, projets, parcours et contact.
 
 ## Direction artistique
 
-Une approche éditoriale chaleureuse : papier ivoire, encre presque noire et vermillon.
-Typographie **Fraunces** (display), **Space Grotesk** (interface) et **JetBrains Mono** (métadonnées).
-Le parti pris évite les codes visuels génériques : grain discret, filets fins, grands titres,
-asymétrie maîtrisée et micro-interactions au service du contenu.
+- Base **encre** (`#0a0a0b`), sections **ivoire** (`#f2eee4`), accent **acide** (`#d9ff4d`),
+  touches vermillon, bleu glacier et cobalt.
+- Typographies **Bricolage Grotesque** (display), **Instrument Serif** (italiques éditoriales)
+  et **Space Mono** (métadonnées, labels).
+- Grille suisse, très grands titres, filets fins, grain fixe, aurores floutées et profondeur 3D.
+- Les codes génériques sont évités : pas de pastilles clignotantes, les statuts utilisent des
+  astérisques `✳` et losanges `◈` en rotation lente.
 
 ## Animations & interactions
 
-- Écran de chargement avec compteur, puis révélation des lignes du titre.
-- Curseur personnalisé (anneau + point) et effets magnétiques sur les boutons.
-- Révélations au scroll (IntersectionObserver), compteurs animés et barres de compétences.
-- Parallaxe légère sur le portrait.
-- Galerie de projets glissable (drag, molette, flèches) avec barre de progression.
-- Timeline dont la ligne se dessine au fil du scroll.
-- Horloge locale (Cotonou), menu plein écran sur mobile, modale projet.
-- Respect de `prefers-reduced-motion` : animations neutralisées si l'utilisateur le demande.
+- **Loader** : compteur, barre de progression, statuts successifs puis lever de rideau.
+- **Hero** : canvas de particules en champ de flux, aurores animées, grille en dérive,
+  révélation ligne par ligne du titre, portrait 3D, badge rotatif, puces flottantes.
+- **Curseur** : anneau magnétique + point + traînée + halo (spotlight), étincelles au clic.
+- **Défilement** : révélations, texte qui s'éclaire mot à mot, compteurs, barres de compétences,
+  marquees cinétiques inclinées selon la vitesse de scroll, rail de progression.
+- **Expertise** : panneau sticky avec jauge circulaire, tilt au survol et lecture au clavier.
+- **Projets** : cartes empilées en sticky, inclinaison 3D, parallaxe d'image et mise en retrait
+  progressive de la carte précédente.
+- **Parcours** : timeline dont le trait se dessine au fil du scroll.
+- **Assistant local** : chat à base de règles (profil, compétences, projets, contact, disponibilité).
+- **Contact** : validation du formulaire puis envoi du message préparé sur WhatsApp.
+- **Horloges** : heure locale de Cotonou (`Africa/Porto-Novo`) dans le hero, le menu et le footer.
+
+## Robustesse
+
+- `prefers-reduced-motion` : animations neutralisées, contenu immédiatement visible.
+- Sans JavaScript : le `<noscript>` masque le loader et affiche tout le contenu.
+- Mode aperçu : ajouter `?static` à l'URL désactive loader et animations (utile pour les captures).
+- Focus visibles, lien d'évitement, labels ARIA sur les contrôles.
 
 ## Structure
 
@@ -30,6 +46,7 @@ portfolio-aurel-kiki/
     ├── css/style.css
     ├── js/main.js
     └── images/
+        ├── Aurel-KIKI.webp      # portrait du hero
         ├── project-favour.jpg
         ├── project-drl.jpg
         └── project-codm.jpg
@@ -37,25 +54,35 @@ portfolio-aurel-kiki/
 
 ## Personnaliser
 
-### Le portrait
-Dans `index.html`, repérez le bloc `.portrait-placeholder` et remplacez-le par :
-
-```html
-<img src="assets/images/portrait.jpg" alt="Portrait de Marc-Aurel KIKI" />
-```
-
-Préparez une image verticale au ratio **4:5** (ex. 1200 × 1500 px). Le cadre et les repères
-sont déjà en place ; l'image est recadrée automatiquement.
+### Portrait
+Le hero utilise `assets/images/Aurel-KIKI.webp` dans `.portrait-frame`. Remplacez simplement
+le fichier (ratio vertical 4:5 conseillé, ex. 1200 × 1500 px) ou modifiez la balise `<img>`.
 
 ### Couleurs & typographies
 Tout est centralisé dans les variables `:root` de `assets/css/style.css`
-(`--paper`, `--ink`, `--accent`, `--f-display`, etc.).
+(`--ink`, `--bone`, `--acid`, `--vermilion`, `--f-display`, `--f-serif`, `--f-mono`, etc.).
 
-### Liens & contenus
-Les liens sociaux (GitHub, LinkedIn, Discord, CODM), les URLs des projets et les textes
-se modifient directement dans `index.html`.
+### Contenus & liens
+Les textes, les liens sociaux (GitHub, LinkedIn, Discord) et les URLs des projets se modifient
+directement dans `index.html`.
+
+### Assistant local
+Les réponses du chat sont définies dans le tableau `knowledge` de `assets/js/main.js` : chaque
+entrée associe des mots-clés à une réponse.
 
 ## Formulaire de contact
 
-Le formulaire est une maquette côté client (validation + confirmation). Pour recevoir les
-messages, reliez `#contact-form` à un service d'envoi ou à un script serveur (PHP, Resend, Brevo…).
+Le formulaire est validé côté client, puis ouvre WhatsApp avec le message prérempli
+(`https://wa.me/22961060160`). Pour un envoi par e-mail, remplacez la construction de l'URL
+dans `initContactForm()` (`assets/js/main.js`) par un appel à votre service (Resend, Brevo,
+script PHP…).
+
+## Aperçu local
+
+Ouvrez `index.html` dans un navigateur, ou servez le dossier avec un serveur statique :
+
+```bash
+python -m http.server 8000
+```
+
+Puis rendez-vous sur `http://localhost:8000`.
