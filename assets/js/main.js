@@ -22,6 +22,7 @@
     initClickSparks();
     initMenu();
     initHeader();
+    initNav();
     initSplitText();
     initReveal();
     initFlowText();
@@ -865,6 +866,101 @@
     });
   }
 
+  /* ---------------- DYNAMIC NAV ---------------- */
+  function initNav() {
+    const nav = document.querySelector(".nav");
+    const navLinks = Array.from(document.querySelectorAll(".nav a[href^='#']"));
+    const menuLinks = Array.from(document.querySelectorAll(".menu-nav a[href^='#']"));
+    const sections = Array.from(document.querySelectorAll("section[id]"));
+    if (!navLinks.length && !menuLinks.length) return;
+
+    const pill = nav ? nav.querySelector(".nav-pill") : null;
+    let activeHref = "";
+    let hoverLink = null;
+    let queued = false;
+
+    const movePill = (link) => {
+      if (!pill || !nav) return;
+      if (!link) {
+        pill.classList.remove("is-ready");
+        return;
+      }
+      const navRect = nav.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      if (!linkRect.width) {
+        pill.classList.remove("is-ready");
+        return;
+      }
+      pill.style.width = linkRect.width + "px";
+      pill.style.transform =
+        "translate3d(" + (linkRect.left - navRect.left).toFixed(1) + "px, -50%, 0)";
+      pill.classList.add("is-ready");
+    };
+
+    const paint = () => {
+      navLinks.forEach((link) => {
+        const on = link.getAttribute("href") === activeHref;
+        link.classList.toggle("is-active", on);
+        if (on) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+      menuLinks.forEach((link) => {
+        const on = link.getAttribute("href") === activeHref;
+        link.classList.toggle("is-active", on);
+        if (on) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+      const activeLink = navLinks.find((link) => link.getAttribute("href") === activeHref);
+      movePill(hoverLink || activeLink || null);
+    };
+
+    const sync = () => {
+      let next = "";
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= innerHeight * 0.4 && rect.bottom > innerHeight * 0.4) {
+          next = "#" + section.id;
+        }
+      });
+      activeHref = next;
+      paint();
+    };
+
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        sync();
+      });
+    };
+
+    if (nav) {
+      navLinks.forEach((link) => {
+        link.addEventListener("pointerenter", () => {
+          if (!fine) return;
+          hoverLink = link;
+          navLinks.forEach((item) => item.classList.toggle("is-hovered", item === link));
+          movePill(link);
+        });
+      });
+
+      nav.addEventListener("pointerleave", () => {
+        hoverLink = null;
+        navLinks.forEach((item) => item.classList.remove("is-hovered"));
+        paint();
+      });
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("load", onScroll, { once: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(sync).catch(() => {});
+    }
+    sync();
+  }
+
   /* ---------------- SCROLL ENGINE ---------------- */
   function initScrollFX() {
     const progress = document.getElementById("scroll-progress");
@@ -873,22 +969,7 @@
     const images = Array.from(document.querySelectorAll(".project-media img[data-parallax]"));
     const timeline = document.querySelector(".timeline");
     const timelineFill = document.getElementById("timeline-fill");
-    const navLinks = Array.from(document.querySelectorAll(".nav a"));
-    const sections = Array.from(document.querySelectorAll("section[id]"));
     let queued = false;
-
-    const setActiveNav = () => {
-      let active = "";
-      sections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= innerHeight * 0.42 && rect.bottom > innerHeight * 0.42) {
-          active = "#" + section.id;
-        }
-      });
-      navLinks.forEach((link) => {
-        link.classList.toggle("is-active", link.getAttribute("href") === active);
-      });
-    };
 
     const update = () => {
       queued = false;
@@ -898,8 +979,6 @@
       if (progress) {
         progress.style.height = (max > 0 ? (y / max) * 100 : 0) + "%";
       }
-
-      setActiveNav();
 
       if (reduce) {
         if (timelineFill) timelineFill.style.height = "100%";

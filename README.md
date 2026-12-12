@@ -17,7 +17,9 @@ Le site est un one-page éditorial et cinétique : profil, expertise, projets, p
 
 - **Loader** : compteur, barre de progression, statuts successifs puis lever de rideau.
 - **Hero** : canvas de particules en champ de flux, aurores animées, grille en dérive,
-  révélation ligne par ligne du titre, portrait 3D, badge rotatif, puces flottantes.
+  révélation ligne par ligne du titre, portrait 3D, puces flottantes.
+- **Navigation** : barre flottante qui se compacte au défilement, pastille active qui glisse
+  vers la section courante (bureau), liens synchronisés dans le menu plein écran.
 - **Curseur** : anneau magnétique + point + traînée + halo (spotlight), étincelles au clic.
 - **Défilement** : révélations, texte qui s'éclaire mot à mot, compteurs, barres de compétences,
   marquees cinétiques inclinées selon la vitesse de scroll, rail de progression.
