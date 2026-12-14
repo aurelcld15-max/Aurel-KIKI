@@ -33,6 +33,7 @@
     initScrollFX();
     initChat();
     initContactForm();
+    initCopyButtons();
     initClock();
   });
 
@@ -139,18 +140,17 @@
     let my = innerHeight / 2;
     let rx = mx;
     let ry = my;
-
-    const onMove = (event) => {
-      mx = event.clientX;
-      my = event.clientY;
-      dot.style.transform = "translate3d(" + mx + "px, " + my + "px, 0) translate(-50%, -50%)";
-    };
-
-    document.addEventListener("pointermove", onMove, { passive: true });
+    let raf = 0;
 
     const render = () => {
+      raf = 0;
       rx = lerp(rx, mx, 0.2);
       ry = lerp(ry, my, 0.2);
+      let moving = Math.abs(rx - mx) > 0.05 || Math.abs(ry - my) > 0.05;
+      if (!moving) {
+        rx = mx;
+        ry = my;
+      }
       ring.style.transform = "translate3d(" + rx.toFixed(2) + "px, " + ry.toFixed(2) + "px, 0) translate(-50%, -50%)";
 
       trail.forEach((item, index) => {
@@ -158,21 +158,34 @@
         const targetY = index === 0 ? my : trail[index - 1].y;
         item.x = lerp(item.x, targetX, 0.32 - index * 0.025);
         item.y = lerp(item.y, targetY, 0.32 - index * 0.025);
+        if (Math.abs(item.x - targetX) > 0.05 || Math.abs(item.y - targetY) > 0.05) {
+          moving = true;
+        } else {
+          item.x = targetX;
+          item.y = targetY;
+        }
         item.el.style.transform = "translate3d(" + item.x.toFixed(2) + "px, " + item.y.toFixed(2) + "px, 0) translate(-50%, -50%)";
       });
 
-      requestAnimationFrame(render);
+      if (moving) raf = requestAnimationFrame(render);
     };
-    requestAnimationFrame(render);
 
-    const hoverSelector = "a, button, [data-cursor], .skill, .timeline-row, .stat, .project-card, .capability, .portrait-frame";
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(render);
+    };
+
+    const onMove = (event) => {
+      mx = event.clientX;
+      my = event.clientY;
+      dot.style.transform = "translate3d(" + mx + "px, " + my + "px, 0) translate(-50%, -50%)";
+      wake();
+    };
+
+    document.addEventListener("pointermove", onMove, { passive: true });
+
+    const hoverSelector = "a, button, [data-cursor]";
     const defaultLabels = [
-      [".project-card", "Voir"],
-      [".skill", "Explorer"],
-      [".timeline-row", "Détail"],
-      [".stat", "Stats"],
-      [".capability", "Capacité"],
-      [".portrait-frame", "Portrait"]
+      [".project-media", "Visiter"]
     ];
 
     const labelFor = (target) => {
@@ -231,19 +244,26 @@
     let my = innerHeight / 2;
     let x = mx;
     let y = my;
+    let raf = 0;
+
+    const loop = () => {
+      raf = 0;
+      x = lerp(x, mx, 0.07);
+      y = lerp(y, my, 0.07);
+      const moving = Math.abs(x - mx) > 0.1 || Math.abs(y - my) > 0.1;
+      if (!moving) {
+        x = mx;
+        y = my;
+      }
+      spot.style.transform = "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0) translate(-50%, -50%)";
+      if (moving) raf = requestAnimationFrame(loop);
+    };
 
     document.addEventListener("pointermove", (event) => {
       mx = event.clientX;
       my = event.clientY;
+      if (!raf) raf = requestAnimationFrame(loop);
     }, { passive: true });
-
-    const loop = () => {
-      x = lerp(x, mx, 0.07);
-      y = lerp(y, my, 0.07);
-      spot.style.transform = "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0) translate(-50%, -50%)";
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
   }
 
   /* ---------------- CLICK SPARKS ---------------- */
@@ -496,156 +516,6 @@
     counters.forEach((el) => io.observe(el));
   }
 
-  /* ---------------- SKILL BARS ---------------- */
-  function initBars() {
-    const skills = Array.from(document.querySelectorAll(".skill"));
-    if (!skills.length) return;
-
-    const fill = (el) => {
-      const bar = el.querySelector("[data-fill]");
-      if (!bar || bar.dataset.filled) return;
-      bar.dataset.filled = "1";
-      window.setTimeout(() => {
-        bar.style.width = (bar.getAttribute("data-fill") || "0") + "%";
-      }, reduce ? 0 : 140);
-    };
-
-    if (reduce || !("IntersectionObserver" in window)) {
-      skills.forEach(fill);
-      return;
-    }
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        fill(entry.target);
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.3 });
-    skills.forEach((el) => io.observe(el));
-  }
-
-  /* ---------------- EXPERTISE SHOWCASE ---------------- */
-  function initExpertise() {
-    const stage = document.getElementById("expertise-stage");
-    const capability = document.querySelector(".capability");
-    const rows = Array.from(document.querySelectorAll("[data-skill]"));
-    const valueEl = document.getElementById("capability-value");
-    const nameEl = document.getElementById("capability-name");
-    const descEl = document.getElementById("capability-desc");
-    const tagsEl = document.getElementById("capability-tags");
-    const indexEl = document.getElementById("capability-index");
-    const gaugeEl = document.getElementById("capability-gauge");
-
-    if (!stage || !rows.length || !valueEl) return;
-
-    if (capability && fine && !reduce) {
-      capability.addEventListener("pointermove", (event) => {
-        const bounds = capability.getBoundingClientRect();
-        const x = ((event.clientX - bounds.left) / bounds.width) * 100;
-        const y = ((event.clientY - bounds.top) / bounds.height) * 100;
-        capability.style.setProperty("--pointer-x", clamp(x, 0, 100) + "%");
-        capability.style.setProperty("--pointer-y", clamp(y, 0, 100) + "%");
-        capability.style.setProperty("--tilt-x", ((50 - y) * 0.035).toFixed(2) + "deg");
-        capability.style.setProperty("--tilt-y", ((x - 50) * 0.04).toFixed(2) + "deg");
-      }, { passive: true });
-
-      capability.addEventListener("pointerleave", () => {
-        capability.style.setProperty("--pointer-x", "82%");
-        capability.style.setProperty("--pointer-y", "24%");
-        capability.style.setProperty("--tilt-x", "0deg");
-        capability.style.setProperty("--tilt-y", "0deg");
-      });
-    }
-
-    const GAUGE_CIRC = 326.726;
-    const setGauge = (score) => {
-      if (!gaugeEl) return;
-      const offset = ((1 - clamp(score, 0, 100) / 100) * GAUGE_CIRC).toFixed(3);
-      gaugeEl.setAttribute("stroke-dashoffset", offset);
-    };
-
-    let shown = 0;
-    let raf = 0;
-
-    const renderTags = (raw) => {
-      if (!tagsEl) return;
-      tagsEl.replaceChildren(
-        ...String(raw || "")
-          .split("|")
-          .map((tag) => tag.trim())
-          .filter(Boolean)
-          .map((tag) => {
-            const li = document.createElement("li");
-            li.textContent = tag;
-            return li;
-          })
-      );
-    };
-
-    const countTo = (target) => {
-      if (reduce) {
-        shown = target;
-        valueEl.textContent = String(target);
-        return;
-      }
-      cancelAnimationFrame(raf);
-      const from = shown;
-      const start = performance.now();
-      const step = (now) => {
-        const p = clamp((now - start) / 520, 0, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        shown = from + (target - from) * eased;
-        valueEl.textContent = String(Math.round(shown));
-        if (p < 1) {
-          raf = requestAnimationFrame(step);
-        } else {
-          shown = target;
-          valueEl.textContent = String(target);
-        }
-      };
-      raf = requestAnimationFrame(step);
-    };
-
-    const activate = (row, animate) => {
-      if (!row) return;
-      rows.forEach((item) => {
-        item.classList.toggle("is-active", item === row);
-      });
-      const score = Number(row.dataset.score) || 0;
-      if (nameEl) nameEl.textContent = row.dataset.name || "";
-      if (descEl) descEl.textContent = row.dataset.desc || "";
-      if (indexEl) indexEl.textContent = (row.dataset.index || "01") + " / 06";
-      renderTags(row.dataset.tags);
-      setGauge(score);
-      if (animate) {
-        countTo(score);
-      } else {
-        shown = score;
-        valueEl.textContent = String(score);
-      }
-    };
-
-    rows.forEach((row) => {
-      row.addEventListener("mouseenter", () => activate(row, true));
-      row.addEventListener("focus", () => activate(row, true));
-      row.addEventListener("click", () => activate(row, true));
-      row.addEventListener("keydown", (event) => {
-        const index = rows.indexOf(row);
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          activate(row, true);
-        } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-          event.preventDefault();
-          const direction = event.key === "ArrowDown" ? 1 : -1;
-          rows[(index + direction + rows.length) % rows.length].focus();
-        }
-      });
-    });
-
-    activate(rows[0], false);
-  }
-
   /* ---------------- KINETIC MARQUEE ---------------- */
   function initMarquee() {
     if (reduce) return;
@@ -656,6 +526,22 @@
     let lastT = performance.now();
     let velocity = 0;
     let skew = 0;
+    let raf = 0;
+
+    const loop = () => {
+      raf = 0;
+      const target = clamp(velocity * -22, -11, 11);
+      skew = lerp(skew, target, 0.18);
+      velocity *= 0.91;
+      if (Math.abs(skew) < 0.02 && Math.abs(velocity) < 0.0005) {
+        skew = 0;
+        velocity = 0;
+        tracks.forEach((track) => track.style.setProperty("--skew", "0deg"));
+        return;
+      }
+      tracks.forEach((track) => track.style.setProperty("--skew", skew.toFixed(2) + "deg"));
+      raf = requestAnimationFrame(loop);
+    };
 
     window.addEventListener("scroll", () => {
       const now = performance.now();
@@ -663,17 +549,8 @@
       velocity = (window.scrollY - lastY) / dt;
       lastY = window.scrollY;
       lastT = now;
+      if (!raf) raf = requestAnimationFrame(loop);
     }, { passive: true });
-
-    const loop = () => {
-      const target = clamp(velocity * -22, -11, 11);
-      skew = lerp(skew, target, 0.18);
-      velocity *= 0.91;
-      if (Math.abs(skew) < 0.02) skew = 0;
-      tracks.forEach((track) => track.style.setProperty("--skew", skew.toFixed(2) + "deg"));
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
   }
 
   /* ---------------- HERO FLOW CANVAS ---------------- */
@@ -996,18 +873,18 @@
           const next = cards[i + 1];
           if (!next) {
             card.style.removeProperty("--recession");
-            card.style.removeProperty("--card-opacity");
+            card.style.removeProperty("--card-dim");
             return;
           }
           const top = next.getBoundingClientRect().top;
           const p = clamp((innerHeight * 0.96 - top) / (innerHeight * 0.72), 0, 1);
           card.style.setProperty("--recession", (1 - p * 0.045).toFixed(4));
-          card.style.setProperty("--card-opacity", (1 - p * 0.38).toFixed(3));
+          card.style.setProperty("--card-dim", (1 - p * 0.32).toFixed(3));
         });
       } else {
         cards.forEach((card) => {
           card.style.removeProperty("--recession");
-          card.style.removeProperty("--card-opacity");
+          card.style.removeProperty("--card-dim");
         });
       }
 
@@ -1160,7 +1037,7 @@
 
     let busy = false;
 
-    const ask = (raw) => {
+    const ask = (raw, shouldFocus = true) => {
       const question = (raw || "").trim();
       if (!question || busy) return;
       busy = true;
@@ -1175,18 +1052,18 @@
         typing.remove();
         addMessage(reply, "bot");
         busy = false;
-        input.focus({ preventScroll: true });
+        if (shouldFocus) input.focus({ preventScroll: true });
       }, reduce ? 120 : 680 + Math.random() * 520);
     };
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      ask(input.value);
+      ask(input.value, true);
     });
 
     document.querySelectorAll("[data-question]").forEach((button) => {
       button.addEventListener("click", () => {
-        ask(button.getAttribute("data-question") || button.textContent || "");
+        ask(button.getAttribute("data-question") || button.textContent || "", false);
       });
     });
   }
@@ -1196,6 +1073,23 @@
     const form = document.getElementById("contact-form");
     const feedback = document.getElementById("form-feedback");
     if (!form || !feedback) return;
+
+    const fieldOf = (name) => {
+      const el = form.elements.namedItem(name);
+      return el ? el.closest(".field") : null;
+    };
+
+    const clearInvalid = (el) => {
+      const wrap = el.closest(".field");
+      if (wrap) wrap.classList.remove("is-invalid");
+    };
+
+    ["name", "email", "subject", "message"].forEach((name) => {
+      const el = form.elements.namedItem(name);
+      if (!el) return;
+      el.addEventListener("input", () => clearInvalid(el));
+      el.addEventListener("change", () => clearInvalid(el));
+    });
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -1211,12 +1105,27 @@
       const message = get("message");
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-      if (!name || !subject || !message || !emailOk) {
+      const checks = [
+        ["name", Boolean(name)],
+        ["email", emailOk],
+        ["subject", Boolean(subject)],
+        ["message", Boolean(message)]
+      ];
+
+      let firstInvalid = null;
+      checks.forEach(([key, ok]) => {
+        const wrap = fieldOf(key);
+        if (wrap) wrap.classList.toggle("is-invalid", !ok);
+        if (!ok && !firstInvalid) firstInvalid = form.elements.namedItem(key);
+      });
+
+      if (firstInvalid) {
         feedback.classList.add("error");
         feedback.textContent =
           !emailOk && email
             ? "Merci d'indiquer une adresse e-mail valide."
             : "Merci de remplir tous les champs obligatoires.";
+        firstInvalid.focus();
         return;
       }
 
@@ -1242,6 +1151,51 @@
       const url = "https://wa.me/22961060160?text=" + encodeURIComponent(body);
       const win = window.open(url, "_blank", "noopener,noreferrer");
       if (!win) window.location.href = url;
+    });
+  }
+
+  /* ---------------- COPY TO CLIPBOARD ---------------- */
+  function initCopyButtons() {
+    const buttons = Array.from(document.querySelectorAll("[data-copy]"));
+    if (!buttons.length) return;
+
+    const copyText = async (text) => {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    };
+
+    buttons.forEach((btn) => {
+      const hint = btn.querySelector(".contact-copy-hint");
+      const baseHint = hint ? hint.textContent : "Copier";
+      let timer = 0;
+
+      btn.addEventListener("click", async () => {
+        const value = btn.getAttribute("data-copy") || "";
+        if (!value) return;
+        try {
+          await copyText(value);
+          btn.classList.add("is-copied");
+          if (hint) hint.textContent = "Copié ✓";
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            btn.classList.remove("is-copied");
+            if (hint) hint.textContent = baseHint;
+          }, 1800);
+        } catch (err) {
+          if (hint) hint.textContent = "Erreur";
+        }
+      });
     });
   }
 
