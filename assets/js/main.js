@@ -33,7 +33,6 @@
     initScrollFX();
     initChat();
     initContactForm();
-    initCopyButtons();
     initClock();
   });
 
@@ -1151,51 +1150,6 @@
       const url = "https://wa.me/22961060160?text=" + encodeURIComponent(body);
       const win = window.open(url, "_blank", "noopener,noreferrer");
       if (!win) window.location.href = url;
-    });
-  }
-
-  /* ---------------- COPY TO CLIPBOARD ---------------- */
-  function initCopyButtons() {
-    const buttons = Array.from(document.querySelectorAll("[data-copy]"));
-    if (!buttons.length) return;
-
-    const copyText = async (text) => {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return;
-      }
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-    };
-
-    buttons.forEach((btn) => {
-      const hint = btn.querySelector(".contact-copy-hint");
-      const baseHint = hint ? hint.textContent : "Copier";
-      let timer = 0;
-
-      btn.addEventListener("click", async () => {
-        const value = btn.getAttribute("data-copy") || "";
-        if (!value) return;
-        try {
-          await copyText(value);
-          btn.classList.add("is-copied");
-          if (hint) hint.textContent = "Copié ✓";
-          window.clearTimeout(timer);
-          timer = window.setTimeout(() => {
-            btn.classList.remove("is-copied");
-            if (hint) hint.textContent = baseHint;
-          }, 1800);
-        } catch (err) {
-          if (hint) hint.textContent = "Erreur";
-        }
-      });
     });
   }
 

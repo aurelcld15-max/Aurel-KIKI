@@ -2142,37 +2142,6 @@ html.is-ready .hero-socials { transition-delay: 0.58s; }
 .contact-link { display: inline-flex; align-items: center; gap: 8px; transition: color 0.3s ease; }
 .contact-link:hover { color: var(--acid); }
 .contact-link span { font-size: 0.8rem; }
-.contact-copy {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  padding: 0;
-  text-align: left;
-  transition: color 0.3s ease;
-}
-.contact-copy:hover { color: var(--acid); }
-.contact-copy-hint {
-  padding: 4px 10px;
-  border: 1px solid var(--line-bone);
-  border-radius: 999px;
-  font-family: var(--f-mono);
-  font-size: 0.54rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted-bone);
-  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-.contact-copy:hover .contact-copy-hint {
-  border-color: var(--acid);
-  color: var(--acid);
-}
-.contact-copy.is-copied .contact-copy-hint {
-  background: var(--acid);
-  border-color: var(--acid);
-  color: var(--ink);
-}
 .contact-status {
   display: inline-flex;
   align-items: center;
@@ -2211,6 +2180,7 @@ html.is-ready .hero-socials { transition-delay: 0.58s; }
   color: var(--bone);
   font-size: 1.02rem;
   outline: none;
+  scroll-margin-top: 110px;
 }
 .field select {
   cursor: pointer;
@@ -2613,6 +2583,7 @@ html.is-ready .hero-socials { transition-delay: 0.58s; }
   .cursor-dot,
   .cursor-trail,
   .spotlight { display: none !important; }
+  .contact-row:hover { transform: none; }
 }
 
 /* ---------- STATIC PREVIEW ---------- */
