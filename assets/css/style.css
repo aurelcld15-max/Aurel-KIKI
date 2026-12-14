@@ -1164,25 +1164,6 @@ html.is-ready .hero-socials { transition-delay: 0.58s; }
   text-transform: uppercase;
   color: var(--muted-bone);
 }
-.hero-chip {
-  position: absolute;
-  z-index: 2;
-  padding: 7px 12px;
-  border: 1px solid rgba(242, 238, 228, 0.2);
-  border-radius: 999px;
-  background: rgba(10, 10, 11, 0.55);
-  backdrop-filter: blur(10px);
-  font-family: var(--f-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--bone);
-  animation: chipFloat 6s var(--ease-soft) infinite alternate;
-}
-.hero-chip--a { top: 17%; left: -46px; animation-delay: -1s; }
-.hero-chip--b { top: 48%; right: -38px; animation-delay: -2.4s; }
-.hero-chip--c { bottom: 16%; left: -20px; animation-delay: -3.8s; }
-
 /* hero foot */
 .hero-foot {
   display: flex;
@@ -2494,10 +2475,6 @@ html.is-ready .hero-socials { transition-delay: 0.58s; }
   from { transform: translate3d(-50%, 0, 0) skewX(var(--skew, 0deg)); }
   to { transform: translate3d(0, 0, 0) skewX(var(--skew, 0deg)); }
 }
-@keyframes chipFloat {
-  from { transform: translateY(-6px) rotate(-2deg); }
-  to { transform: translateY(7px) rotate(2deg); }
-}
 @keyframes scrollCue {
   0% { top: -100%; }
   55%, 100% { top: 100%; }
@@ -2553,8 +2530,6 @@ html.is-ready .hero-socials { transition-delay: 0.58s; }
 @media (max-width: 1240px) {
   .availability { display: none; }
   .hero-title { font-size: clamp(3.2rem, 9vw, 6.9rem); }
-  .hero-chip--a { left: -20px; }
-  .hero-chip--b { right: -16px; }
   .expertise-stage { grid-template-columns: 330px minmax(0, 1fr); }
   .capability-value { font-size: clamp(5rem, 8vw, 6.8rem); }
 }
@@ -2566,7 +2541,6 @@ html.is-ready .hero-socials { transition-delay: 0.58s; }
   .hero-main { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
   .hero-title { font-size: clamp(3.2rem, 8.6vw, 5.9rem); }
   .hero-portrait { width: min(100%, 360px); }
-  .hero-chip { display: none; }
   .expertise-head,
   .projects-head,
   .parcours-head,
@@ -2749,7 +2723,6 @@ html.is-ready .hero-socials { transition-delay: 0.58s; }
   .cursor-dot,
   .cursor-trail,
   .spotlight { display: none !important; }
-  .hero-chip { display: none; }
 }
 
 /* ---------- STATIC PREVIEW ---------- */
