@@ -631,6 +631,8 @@ html.dark {
   --ink: #ecf1ee;
   --ink-muted: #a7b3ad;
   --ink-soft: #c9d3ce;
+  --surface: #161d1b;
+  --surface-soft: #111817;
   --accent: #3fd39f;
   --accent-ink: #7ee3bf;
   --accent-soft: rgba(63, 211, 159, 0.12);
@@ -736,5 +738,4 @@ html.dark .text-link { color: #8ee9c7; }
 html.dark .close-lead { color: #c2cdc8; }
 
 /* make sure canvases feel right in dark mode */
-html.dark .stage-canvas-wrap canvas { filter: saturate(0.3) brightness(0.45) hue-rotate(10deg); }
-html.dark .stage-sticky-close .stage-canvas-wrap canvas { filter: none; }
+html.dark .stage-canvas-wrap canvas { filter: none; }

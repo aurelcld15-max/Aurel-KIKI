@@ -124,7 +124,10 @@
     window.addEventListener('mouseout', onLeave, { passive: true });
     reduce.addEventListener('change', function () { window.cancelAnimationFrame(raf); if (reduce.matches) { draw(); } else { raf = window.requestAnimationFrame(step); } });
     start();
-    return { redraw: draw };
+    return {
+      redraw: draw,
+      setDark: function (v) { dark = !!v; draw(); }
+    };
   }
 
   /* ---------- scroll-driven HERO (laptop opens) ---------- */
@@ -311,7 +314,7 @@
   }
 
   /* ---------- theme toggle ---------- */
-  function initTheme() {
+  function initTheme(onChange) {
     var btn = document.getElementById('theme-toggle');
     var root = document.documentElement;
     var stored = null;
@@ -321,13 +324,16 @@
 
     function apply(isDark, save) {
       root.classList.toggle('dark', isDark);
+      root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      root.style.colorScheme = isDark ? 'dark' : 'light';
       if (btn) {
         btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
         btn.setAttribute('aria-label', isDark ? 'Basculer en mode clair' : 'Basculer en mode sombre');
       }
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', isDark ? '#0f1513' : '#f6f6f3');
+      if (meta) meta.setAttribute('content', isDark ? '#0f1513' : '#eef2ee');
       if (save) { try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {} }
+      if (onChange) onChange(isDark);
     }
     apply(dark, false);
     if (btn) btn.addEventListener('click', function () { apply(!root.classList.contains('dark'), true); });
@@ -378,9 +384,9 @@
     if (window.__portfolioInit) return;
     window.__portfolioInit = true;
     initHeader();
-    initTheme();
-    makeCanvas('hero-canvas', { dark: false });
+    var heroCanvas = makeCanvas('hero-canvas', { dark: false });
     makeCanvas('close-canvas', { dark: true });
+    initTheme(function (isDark) { if (heroCanvas && heroCanvas.setDark) heroCanvas.setDark(isDark); });
     initHeroStage();
     initCloseStage();
     initReveal();

@@ -45,12 +45,12 @@ export default function App() {
         <svg className="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/></svg>
         <svg className="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.17c0 .21.01.41 0 .62Z"/></svg>
       </button>
-      <a className="btn btn-ghost-light" href="https://github.com/aurelcld15-max" target="_blank" rel="noopener noreferrer">
+      <a className="btn btn-ghost-light" href="https://github.com/aurelcld15-max" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.95c.85 0 1.7.12 2.5.35 1.9-1.32 2.74-1.05 2.74-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
         <span>GitHub</span>
       </a>
-      <a className="btn btn-dark" href="#contact">
-        <span>Me contacter</span>
+      <a className="btn btn-dark" href="#contact" aria-label="Me contacter">
+        <span className="btn-label">Me contacter</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
       </a>
     </nav>
@@ -452,10 +452,10 @@ export default function App() {
           </div>
 
           
-          {/* ==================== CONTACT FORM wrapped with Frame Border (React Bits Pro) ==================== */}
+          {/* ==================== CONTACT FORM wrapped with Frame Border ==================== */}
           <FrameBorder className="contact-form-frame" color="#8fe3c2" glowColor="rgba(125,196,170,0.35)" duration={4.8} radius={18} borderWidth={2}>
             <form className="contact-form contact-form-inner" id="contact-form" noValidate>
-              <div className="field-row">
+              <div className="form-row">
                 <div className="field">
                   <label className="field-label" htmlFor="name">Nom</label>
                   <input className="field-input" id="name" name="name" type="text" autoComplete="name" placeholder="Votre nom" required />
@@ -473,7 +473,7 @@ export default function App() {
                 <label className="field-label" htmlFor="message">Message</label>
                 <textarea className="field-input field-textarea" id="message" name="message" rows={6} placeholder="Parlez-moi de votre projet, de votre idée..." required></textarea>
               </div>
-              <div className="form-footer">
+              <div className="form-actions">
                 <button className="btn btn-accent btn-submit magnetic" type="submit">
                   <span>Envoyer sur WhatsApp</span>
                   <svg className="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -554,7 +554,7 @@ export default function App() {
     </div>
     <div className="container footer-bottom">
       <p>© 2026 Marc-Aurel KIKI. Conçu &amp; codé à Cotonou.</p>
-      <p className="footer-credit">© 2026 Marc-Aurel KIKI — Tous droits réservés.</p>
+      <p className="footer-credit">Tous droits réservés.</p>
     </div>
   </footer>
 
