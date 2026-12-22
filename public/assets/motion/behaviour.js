@@ -373,7 +373,7 @@
       if (email) text += "\nEmail : " + email;
       text += "\n\n" + message;
 
-      var url = "https://wa.me/22961060160?text=" + encodeURIComponent(text);
+      var url = "https://wa.me/22948181918?text=" + encodeURIComponent(text);
       if (feedback) { feedback.textContent = 'Redirection vers WhatsApp…'; feedback.className = 'form-feedback is-success'; }
       window.open(url, '_blank', 'noopener');
       form.reset();
